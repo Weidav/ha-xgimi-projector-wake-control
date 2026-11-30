@@ -2,7 +2,7 @@
 
 [![Validate](https://github.com/Weidav/ha-xgimi-projector-wake-control/actions/workflows/validate.yml/badge.svg)](https://github.com/Weidav/ha-xgimi-projector-wake-control/actions/workflows/validate.yml)
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
-[![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)](#)
+[![Version](https://img.shields.io/badge/version-0.1.1-blue.svg)](#)
 
 A standalone Home Assistant integration for **XGIMI Google TV / Android 14 projectors** (designed and verified on the **XGIMI Horizon 20** series, `XR14A` / MediaTek `MT9689`).
 
