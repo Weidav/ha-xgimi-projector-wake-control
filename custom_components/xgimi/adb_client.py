@@ -315,7 +315,7 @@ class XgimiAdbClient:
             )
             try:
                 cmd, _arg0, _arg1, _payload = await self._read_message(reader, timeout=auth_timeout)
-            except (TimeoutError, asyncio.IncompleteReadError, OSError, AdbConnectionError):
+            except TimeoutError, asyncio.IncompleteReadError, OSError, AdbConnectionError:
                 return False
             return cmd == A_CNXN
 
@@ -336,7 +336,7 @@ class XgimiAdbClient:
                 auth_timeout=timeout,
             )
             return "authorized" if authorized else "unauthorized"
-        except (TimeoutError, OSError, asyncio.IncompleteReadError, AdbError):
+        except TimeoutError, OSError, asyncio.IncompleteReadError, AdbError:
             return "unreachable"
         finally:
             if writer is not None:

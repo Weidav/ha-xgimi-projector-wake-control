@@ -623,7 +623,7 @@ class XgimiDataUpdateCoordinator(DataUpdateCoordinator[XgimiCoordinatorData]):
                                 time.monotonic() - start_time,
                             )
                             return True
-                    except (AdbError, TimeoutError, OSError):
+                    except AdbError, TimeoutError, OSError:
                         last_adb_reachable = False
                         last_observed_wakefulness = None
 
@@ -649,7 +649,7 @@ class XgimiDataUpdateCoordinator(DataUpdateCoordinator[XgimiCoordinatorData]):
                                     time.monotonic() - start_time,
                                 )
                                 return True
-                        except (AdbError, TimeoutError, OSError):
+                        except AdbError, TimeoutError, OSError:
                             last_adb_reachable = False
                             last_observed_wakefulness = None
                     self._optimistic_awake = None
@@ -1054,7 +1054,7 @@ class XgimiDataUpdateCoordinator(DataUpdateCoordinator[XgimiCoordinatorData]):
                         settle_state = await self._async_read_wakefulness(timeout=min(2.0, rem_settle))
                         if settle_state is True:
                             break
-                    except (AdbError, TimeoutError, OSError):
+                    except AdbError, TimeoutError, OSError:
                         pass
                     sleep_time = min(0.2, max(0.001, settle_deadline - time.monotonic()))
                     await asyncio.sleep(sleep_time)
