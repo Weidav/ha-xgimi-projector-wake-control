@@ -5,10 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.1.2] - 2026-11-30
 
 ### Changed
 - **Python 3.14 Baseline**: Raised `requires-python` to `>=3.14.2` and updated CI to Python 3.14, matching Home Assistant 2026.3+ and eliminating the conflicting lockfile resolutions that made Dependabot security updates fail.
+
+### Fixed
+- **Dependency Resolution**: `uv.lock` no longer forks into legacy Python resolutions pinned to Home Assistant 2026.2.3 and its vulnerable dependency set.
 
 ---
 
