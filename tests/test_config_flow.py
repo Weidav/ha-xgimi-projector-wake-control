@@ -240,7 +240,7 @@ def test_manifest_hacs_and_translations_validity() -> None:
 
     hacs = json.loads((root / "hacs.json").read_text(encoding="utf-8"))
     assert hacs["name"] == "XGIMI Projector Wake & Control"
-    assert hacs["homeassistant"] == "2024.12.0"
+    assert hacs["homeassistant"] == "2026.3.0"
     assert hacs["render_readme"] is True
 
     strings = json.loads((root / "custom_components" / "xgimi" / "strings.json").read_text(encoding="utf-8"))
@@ -252,13 +252,13 @@ def test_manifest_hacs_and_translations_validity() -> None:
 
 @pytest.mark.asyncio
 async def test_config_and_options_flow_on_declared_minimum_ha_version() -> None:
-    """Verify config and options flow compatibility on declared minimum HA version (2024.12.0)."""
+    """Verify config and options flow compatibility on declared minimum HA version."""
     import json
     from pathlib import Path
 
     root = Path(__file__).resolve().parent.parent
     hacs = json.loads((root / "hacs.json").read_text(encoding="utf-8"))
-    assert hacs["homeassistant"] == "2024.12.0"
+    assert hacs["homeassistant"] == "2026.3.0"
 
     fake_hass = _make_flow_hass()
     fake_entry = MagicMock()
